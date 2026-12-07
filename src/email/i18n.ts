@@ -8,6 +8,7 @@ import ruTranslation from "./locales/ru/translation.json";
 import czTranslation from "./locales/cs/translation.json";
 import frTranslation from "./locales/fr/translation.json";
 import itTranslation from "./locales/it/translation.json";
+import plTranslation from "./locales/pl/translation.json";
 import ICU from "i18next-icu";
 
 const resources = {
@@ -31,6 +32,9 @@ const resources = {
     },
     it: {
         translation: itTranslation
+    },
+    pl: {
+        translation: plTranslation
     }
 };
 

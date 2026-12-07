@@ -188,7 +188,7 @@ export function createEmailStoryMeta(
             },
             locale: {
                 control: "select",
-                options: ["en", "cs", "de", "es", "fr", "it", "ru"]
+                options: ["en", "cs", "de", "es", "fr", "it", "pl", "ru"]
             },
             scenario: {
                 control: false,

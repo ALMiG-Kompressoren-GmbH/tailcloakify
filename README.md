@@ -119,7 +119,7 @@ Branded account messages, not just a styled login page. The email theme includes
 
 ![Tailcloakify email verification with branded header, action button, and privacy footer](public/Tailcloakify-email-template.png)
 
-- **Seven languages:** English, German, French, Italian, Spanish, Czech, and Russian.
+- **Eight languages:** English, German, French, Italian, Spanish, Czech, Polish, and Russian.
 - **Account flows:** verification links and codes, password resets, email changes,
   identity-provider linking, and administrator-required actions.
 - **Security and administration:** sign-in and credential events, account lockouts,

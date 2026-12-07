@@ -28,7 +28,9 @@ export default function LoginUpdatePassword(
 
     const { msg, msgStr } = i18n;
 
-    const { url, messagesPerField, isAppInitiatedAction } = kcContext;
+    const { url, messagesPerField, isAppInitiatedAction, passwordPolicies } = kcContext;
+
+    const passwordPolicyHints = getPasswordPolicyHints({ passwordPolicies, i18n });
 
     return (
         <Template
@@ -60,6 +62,7 @@ export default function LoginUpdatePassword(
                                 autoFocus
                                 autoComplete="new-password"
                                 aria-invalid={messagesPerField.existsError("password", "password-confirm")}
+                                aria-describedby={passwordPolicyHints.length !== 0 ? "password-policy-hints" : undefined}
                             />
                         </PasswordWrapper>
 
@@ -72,6 +75,17 @@ export default function LoginUpdatePassword(
                                     __html: kcSanitize(messagesPerField.get("password"))
                                 }}
                             />
+                        )}
+
+                        {passwordPolicyHints.length !== 0 && (
+                            <div id="password-policy-hints" className="mt-2 text-xs text-secondary-600">
+                                <span>{msg("passwordPolicyHintTitle")}</span>
+                                <ul className="list-disc pl-5">
+                                    {passwordPolicyHints.map(hint => (
+                                        <li key={hint}>{hint}</li>
+                                    ))}
+                                </ul>
+                            </div>
                         )}
                     </div>
                 </div>
@@ -137,6 +151,33 @@ export default function LoginUpdatePassword(
             </form>
         </Template>
     );
+}
+
+/** The realm's password policies as texts; the ones the page cannot describe (history, expiry) are left out. */
+function getPasswordPolicyHints(props: {
+    passwordPolicies: Extract<KcContext, { pageId: "login-update-password.ftl" }>["passwordPolicies"];
+    i18n: I18n;
+}): string[] {
+    const { passwordPolicies, i18n } = props;
+
+    const { msgStr } = i18n;
+
+    if (passwordPolicies === undefined) {
+        return [];
+    }
+
+    const { length, maxLength, upperCase, lowerCase, digits, specialChars, notUsername, notEmail } = passwordPolicies;
+
+    return [
+        length ? msgStr("passwordPolicyHintLength", `${length}`) : undefined,
+        maxLength ? msgStr("passwordPolicyHintMaxLength", `${maxLength}`) : undefined,
+        upperCase ? msgStr("passwordPolicyHintUpperCase", `${upperCase}`) : undefined,
+        lowerCase ? msgStr("passwordPolicyHintLowerCase", `${lowerCase}`) : undefined,
+        digits ? msgStr("passwordPolicyHintDigits", `${digits}`) : undefined,
+        specialChars ? msgStr("passwordPolicyHintSpecialChars", `${specialChars}`) : undefined,
+        notUsername ? msgStr("passwordPolicyHintNotUsername") : undefined,
+        notEmail ? msgStr("passwordPolicyHintNotEmail") : undefined
+    ].filter(hint => hint !== undefined);
 }
 
 function LogoutOtherSessions(props: { kcClsx: KcClsx; i18n: I18n }) {

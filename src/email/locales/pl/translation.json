@@ -1,0 +1,201 @@
+{
+  "securityEvents": {
+    "credentialType": "Typ poświadczenia",
+    "removeCredential": {
+      "subject": "Usunięto poświadczenie",
+      "body": "Poświadczenie uwierzytelniające zostało usunięte z Twojego konta: {date}, adres IP {ipAddress}.",
+      "disclaimer": "Jeśli ta zmiana nie pochodzi od Ciebie, natychmiast skontaktuj się z administratorem."
+    },
+    "updateCredential": {
+      "subject": "Zmieniono poświadczenie",
+      "body": "Poświadczenie uwierzytelniające na Twoim koncie zostało zmienione: {date}, adres IP {ipAddress}.",
+      "disclaimer": "Jeśli ta zmiana nie pochodzi od Ciebie, natychmiast skontaktuj się z administratorem."
+    },
+    "permanentLockout": {
+      "subject": "Konto trwale zablokowane",
+      "body": "Twoje konto zostało trwale zablokowane po wielokrotnych nieudanych próbach logowania: {date}.",
+      "disclaimer": "Skontaktuj się z administratorem, aby odzyskać dostęp do konta."
+    },
+    "temporaryLockout": {
+      "subject": "Konto tymczasowo zablokowane",
+      "body": "Twoje konto zostało tymczasowo zablokowane po wielokrotnych nieudanych próbach logowania: {date}.",
+      "disclaimer": "Odczekaj chwilę przed kolejną próbą lub skontaktuj się z administratorem, jeśli potrzebujesz pomocy."
+    }
+  },
+  "verifiableCredentialOffer": {
+    "subject": "Oferta poświadczenia weryfikowalnego",
+    "body": "Administrator udostępnił poświadczenie {credentialName} dla Twojego konta {realmName}. Użyj poniższego linku, aby dodać je do swojego portfela cyfrowego.",
+    "button": "Odbierz poświadczenie",
+    "expiry": "Link wygaśnie za {linkExpiration}.",
+    "disclaimer": "Jeśli link wygasł, poświadczenie może być nadal dostępne w konsoli konta. W razie potrzeby skontaktuj się z administratorem."
+  },
+  "activationEmail": {
+    "subject": "Aktywuj konto {realmName}",
+    "body": "Aktywuj konto {realmName} przed zalogowaniem. Użyj poniższego linku, aby dokończyć konfigurację konta.",
+    "button": "Aktywuj konto",
+    "expiry": "Link wygaśnie za {minutes} min.",
+    "disclaimer": "Jeśli nie rozpoznajesz tej aktywacji konta, nie otwieraj linku aktywacyjnego ani nikomu go nie udostępniaj. Skontaktuj się z pomocą techniczną, jeśli takie prośby się powtarzają lub budzą wątpliwości."
+  },
+  "magicLinkContinuation": {
+    "subject": "Zaloguj się do {realmName}",
+    "body": "Ktoś poprosił o link do logowania do Twojego konta {realmName}.",
+    "button": "Potwierdź logowanie",
+    "instruction": "Po potwierdzeniu wróć do karty przeglądarki, w której rozpoczęto logowanie. Nie zamykaj jej, dopóki logowanie się nie zakończy.",
+    "disclaimer": "Nie udostępniaj nikomu tego linku do logowania. Jeśli ta prośba nie pochodzi od Ciebie, nie otwieraj go. Skontaktuj się z pomocą techniczną, jeśli takie prośby się powtarzają lub wyglądają podejrzanie."
+  },
+  "organizationInvitation": {
+    "subject": "Zaproszenie do organizacji {orgName}",
+    "body": "Otrzymujesz zaproszenie do organizacji {orgName} w {realmName}.",
+    "inviter": "Zaprasza: {inviterName}",
+    "recipient": "To zaproszenie jest przeznaczone dla {email}.",
+    "button": "Dołącz do organizacji",
+    "noLink": "Zaloguj się, aby zobaczyć oczekujące zaproszenia do organizacji, lub skontaktuj się z osobą, która Cię zaprosiła.",
+    "disclaimer": "Jeśli nie chcesz dołączyć do tej organizacji, możesz zignorować tę wiadomość."
+  },
+  "workflowNotification": {
+    "subject": "Powiadomienie dotyczące konta",
+    "preview": "Zapoznaj się z powiadomieniem dotyczącym Twojego konta.",
+    "disableSubject": "Ostrzeżenie o wyłączeniu konta",
+    "deleteSubject": "Powiadomienie o usunięciu konta",
+    "body": "Twoje konto wymaga uwagi.",
+    "disableBody": "Twoje konto zostanie wyłączone za {days} dni z powodu: {reason}. Zaloguj się, aby temu zapobiec.",
+    "deleteBody": "Twoje konto zostanie usunięte za {days} dni z powodu: {reason}. Logowanie na to konto nie będzie już możliwe. Jeśli to nieoczekiwane, natychmiast skontaktuj się z administratorem.",
+    "greeting": "Dzień dobry {name},",
+    "timeRemaining": "Pozostało dni: {days}",
+    "questions": "W razie pytań skontaktuj się z administratorem {realmName}.",
+    "signature": "Administracja {realmName}"
+  },
+  "contactHelp": "Jeśli potrzebujesz pomocy, napisz na adres",
+  "email-test": {
+    "messageSubject": "[KEYCLOAK] - Testowa wiadomość SMTP",
+    "messagePreview": "To jest wiadomość testowa",
+    "messageBody": "To jest wiadomość testowa z {realmName}",
+    "messageLink": "Przejdź do swojego konta",
+    "disclaimer": "To jest wiadomość testowa. Zignoruj ją."
+  },
+  "email-update-confirmation": {
+    "messageSubject": "Potwierdzenie zmiany adresu e-mail",
+    "messagePreview": "Potwierdzenie zmiany adresu e-mail konta {realmName}",
+    "messageBody": "Aby zmienić adres e-mail konta {realmName} na {newEmail}, kliknij poniższy link",
+    "linkExpiry": "Link wygaśnie za {linkExpiration}.",
+    "disclaimer": "Jeśli ta prośba nie pochodzi od Ciebie, nie potwierdzaj zmiany. Sprawdź swoje konto, logując się w zwykły sposób, i w razie potrzeby skontaktuj się z pomocą techniczną."
+  },
+  "email-verification": {
+    "messageSubject": "Weryfikacja adresu e-mail",
+    "messagePreview": "Weryfikacja adresu e-mail w {realmName}",
+    "messageBody": "Ktoś utworzył konto {realmName} z tym adresem e-mail. Jeśli to Ty, kliknij poniższy link, aby potwierdzić swój adres e-mail.",
+    "messageLink": "Potwierdź adres e-mail",
+    "linkExpiry": "Link wygaśnie za {linkExpiration}.",
+    "disclaimer": "Jeśli nie rozpoznajesz tego konta ani tej prośby o weryfikację, nie potwierdzaj adresu e-mail i nikomu nie udostępniaj linku. W razie potrzeby skontaktuj się z pomocą techniczną."
+  },
+  "email-verification-with-code": {
+    "messageSubject": "Weryfikacja adresu e-mail",
+    "messagePreview": "Potwierdź swój adres e-mail, wpisując poniższy kod",
+    "messageBody": "Potwierdź swój adres e-mail, wpisując poniższy kod: ",
+    "verificationCode": "{code}",
+    "disclaimer": "Nie udostępniaj nikomu tego kodu. Jeśli ta prośba nie pochodzi od Ciebie, nie używaj go. Skontaktuj się z pomocą techniczną, jeśli takie prośby się powtarzają lub budzą wątpliwości."
+  },
+  "event-login-error": {
+    "messageSubject": "Błąd logowania",
+    "messagePreview": "Wykryto nieudaną próbę logowania do {realmName}",
+    "messageBody": "Wykryto nieudaną próbę logowania na Twoje konto: {date}, adres IP {ipAddress}.",
+    "disclaimer": "Jeśli ta próba logowania nie pochodzi od Ciebie, sprawdź zabezpieczenia konta, logując się w zwykły sposób, i na wszelki wypadek zmień hasło. Skontaktuj się z pomocą techniczną, jeśli takie próby się powtarzają lub wyglądają podejrzanie."
+  },
+  "event-remove-totp": {
+    "messageSubject": "Usunięcie OTP",
+    "messagePreview": "Usunięto uwierzytelnianie OTP z Twojego konta {realmName}",
+    "messageBody": "Uwierzytelnianie OTP zostało usunięte z Twojego konta: {date}, adres IP {ipAddress}.",
+    "disclaimer": "Jeśli ta zmiana nie pochodzi od Ciebie, natychmiast zmień hasło, logując się w zwykły sposób, sprawdź swoje metody logowania i skontaktuj się z pomocą techniczną."
+  },
+  "event-update-password": {
+    "messageSubject": "Zmiana hasła",
+    "messagePreview": "Hasło do Twojego konta {realmName} zostało zmienione",
+    "messageBody": "Twoje hasło zostało zmienione: {date}, adres IP {ipAddress}.",
+    "disclaimer": "Jeśli ta zmiana nie pochodzi od Ciebie, natychmiast zresetuj hasło na stronie logowania i skontaktuj się z pomocą techniczną."
+  },
+  "event-update-totp": {
+    "messageSubject": "Aktualizacja OTP",
+    "messagePreview": "Zaktualizowano uwierzytelnianie OTP dla Twojego konta {realmName}",
+    "messageBody": "Uwierzytelnianie OTP Twojego konta zostało zaktualizowane: {date}, adres IP {ipAddress}.",
+    "disclaimer": "Jeśli ta zmiana nie pochodzi od Ciebie, natychmiast zmień hasło, logując się w zwykły sposób, sprawdź swoje metody logowania i skontaktuj się z pomocą techniczną."
+  },
+  "execute-actions": {
+    "messageSubject": "Zaktualizuj swoje konto",
+    "messagePreview": "Administrator prosi o aktualizację Twojego konta {realmName} poprzez wykonanie następujących czynności",
+    "messageBody": "Twoje konto {realmName} zostało utworzone. Ustaw hasło, klikając poniższy link.",
+    "messageLink": "Ustaw hasło",
+    "linkExpiry": "Link wygaśnie za {linkExpiration}",
+    "resetPassword": "Jeśli link już wygasł, skorzystaj z opcji resetowania hasła na stronie logowania.",
+    "furtherActions": "Jeśli masz pytania lub uważasz, że ta wiadomość trafiła do Ciebie przez pomyłkę.",
+    "welcome": "Witamy",
+    "invitation": "Zaproszenie",
+    "configureTOTP": "Skonfiguruj OTP",
+    "updatePassword": "Zaktualizuj hasło",
+    "updateProfile": "Zaktualizuj profil",
+    "verifyEmail": "Zweryfikuj adres e-mail",
+    "webAuthnRegister": "Zarejestruj klucz WebAuthn",
+    "webAuthnRegisterPasswordless": "Zarejestruj klucz WebAuthn (logowanie bez hasła)",
+    "verifyProfile": "Zweryfikuj profil",
+    "updateEmail": "Zaktualizuj adres e-mail",
+    "termsAndConditions": "Zaakceptuj regulamin",
+    "deleteAccount": "Usuń konto",
+    "verifiableCredentialOffer": "Zarejestruj ofertę poświadczenia weryfikowalnego",
+    "deleteCredential": "Usuń poświadczenie",
+    "linkingIdentityProvider": "Połącz z dostawcą tożsamości",
+    "recoveryAuthenticationCodes": "Kody odzyskiwania",
+    "updateUserLocale": "Zaktualizuj język",
+    "adminMessageBody": "Administrator prosi o aktualizację Twojego konta {realmName} poprzez wykonanie następujących czynności:",
+    "adminRequiredActions": "{requiredActions}",
+    "adminMessageLink": "Kliknij poniższy link, aby rozpocząć.",
+    "adminLinkToAccountUpdate": "Zaktualizuj konto",
+    "adminIgnoreMessage": "Jeśli nie rozpoznajesz tej prośby, nie otwieraj linku. Potwierdź ją u administratora, korzystając ze znanego Ci sposobu kontaktu."
+  },
+  "footer": {
+    "imprint": "Nota prawna",
+    "dataProtection": "Ochrona danych",
+    "disclaimer": "To jest wiadomość systemowa z {realmName} dotycząca konta, logowania, bezpieczeństwa lub zaproszenia.",
+    "year": "© {currentYear} {realmName}"
+  },
+  "header": {
+    "title": "Powiadomienie z {realmName}"
+  },
+  "identity-provider-link": {
+    "messageSubject": "Połączenie z dostawcą tożsamości",
+    "messagePreview": "Ktoś chce połączyć Twoje konto {realmName}",
+    "messageBody": "Ktoś chce połączyć Twoje konto {realmName} z kontem {identityProviderDisplayName} użytkownika {username}. Jeśli to Ty, kliknij poniższy link, aby połączyć konta.",
+    "messageLink": "Potwierdź połączenie kont",
+    "linkExpiry": "Link wygaśnie za {linkExpiration}.",
+    "disclaimer": "Połącz konta tylko wtedy, gdy proces został rozpoczęty przez Ciebie. W przeciwnym razie nie potwierdzaj połączenia i sprawdź swoje konto, logując się w zwykły sposób. W razie potrzeby skontaktuj się z pomocą techniczną. Po połączeniu kont będzie można logować się do {realmName} przez {identityProviderDisplayName}."
+  },
+  "magic-link-email": {
+    "messageSubject": "Zaloguj się do {realmName}",
+    "messagePreview": "Ktoś poprosił o link do logowania do {realmName}",
+    "messageBody": "Ktoś poprosił o link do logowania do {realmName}",
+    "magicLink": "Zaloguj się ",
+    "disclaimer": "Nie udostępniaj nikomu tego linku do logowania. Jeśli ta prośba nie pochodzi od Ciebie, nie otwieraj go. Skontaktuj się z pomocą techniczną, jeśli takie prośby się powtarzają lub wyglądają podejrzanie."
+  },
+  "organization-invite": {
+    "messageSubject": "Zaproszenie do organizacji {0}",
+    "messagePreview": "Zaproszenie do organizacji {0}",
+    "messageBodySalutation": "Cześć {firstName} {lastName},",
+    "messageBody": "Otrzymujesz zaproszenie do organizacji {0}. Kliknij poniższy link, aby dołączyć.",
+    "invitationLink": "Dołącz do organizacji",
+    "linkExpiration": "Link wygaśnie za {linkExpiration}",
+    "disclaimer": "Jeśli nie chcesz dołączyć do organizacji {0}, możesz zignorować tę wiadomość."
+  },
+  "otpEmail": {
+    "messageSubject": "Twój kod dostępu do {realmName}",
+    "messagePreview": "Ktoś poprosił o dostęp do Twojego konta",
+    "messageBody": "Ktoś poprosił o dostęp do Twojego konta. Twój jednorazowy kod to: ",
+    "verificationCode": "{code}",
+    "disclaimer": "Jeśli ta prośba o logowanie nie pochodzi od Ciebie, nie udostępniaj nikomu tego kodu. Na wszelki wypadek zmień hasło, logując się w zwykły sposób, i w razie potrzeby skontaktuj się z pomocą techniczną."
+  },
+  "password-reset": {
+    "messageSubject": "Resetowanie hasła",
+    "messagePreview": "Ktoś poprosił o zmianę danych logowania do Twojego konta {realmName}",
+    "messageBody": "Ktoś poprosił o zmianę danych logowania do Twojego konta {realmName}. Jeśli to Ty, kliknij poniższy link, aby je zresetować.",
+    "passwordResetLink": "Zresetuj hasło",
+    "linkExpiration": "Link wygaśnie za {linkExpiration}",
+    "disclaimer": "Jeśli ta prośba o reset nie pochodzi od Ciebie, nie otwieraj linku ani nikomu go nie udostępniaj. Sama ta wiadomość nie zmienia Twojego hasła. Skontaktuj się z pomocą techniczną, jeśli takie prośby się powtarzają lub wyglądają podejrzanie."
+  }
+}

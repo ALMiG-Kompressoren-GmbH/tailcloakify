@@ -46,6 +46,10 @@ export type KcContextExtensionPerPage = {
             }[]
         }
     };
+    // 👉 Keycloak passes the realm's password policies to every page
+    "login-update-password.ftl": {
+        passwordPolicies?: import("keycloakify/login/KcContext").KcContext.Register["passwordPolicies"];
+    };
     // 👉 Social providers on register page
     "register.ftl": {
         social: import("keycloakify/login/KcContext").KcContext.Login["social"];
