@@ -1082,7 +1082,7 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             "frontchannel-logout.message": "Du loggas ut från följande appar",
             passwordPolicyHintTitle: "Lösenordskrav:",
             passwordPolicyHintLength: "Minsta längd: {0}",
-            passwordPolicyHintMaxLength: "Största längd: {0}",
+            passwordPolicyHintMaxLength: "Maximal längd: {0}",
             passwordPolicyHintUpperCase: "Versaler: minst {0}",
             passwordPolicyHintLowerCase: "Gemener: minst {0}",
             passwordPolicyHintDigits: "Siffror: minst {0}",

@@ -32,6 +32,13 @@ export default function LoginUpdatePassword(
 
     const passwordPolicyHints = getPasswordPolicyHints({ passwordPolicies, i18n });
 
+    const passwordDescribedBy = [
+        messagesPerField.existsError("password") ? "input-error-password" : undefined,
+        passwordPolicyHints.length !== 0 ? "password-policy-hints" : undefined
+    ]
+        .filter(id => id !== undefined)
+        .join(" ");
+
     return (
         <Template
             kcContext={kcContext}
@@ -62,7 +69,7 @@ export default function LoginUpdatePassword(
                                 autoFocus
                                 autoComplete="new-password"
                                 aria-invalid={messagesPerField.existsError("password", "password-confirm")}
-                                aria-describedby={passwordPolicyHints.length !== 0 ? "password-policy-hints" : undefined}
+                                aria-describedby={passwordDescribedBy || undefined}
                             />
                         </PasswordWrapper>
 
@@ -153,7 +160,7 @@ export default function LoginUpdatePassword(
     );
 }
 
-/** The realm's password policies as texts; the ones the page cannot describe (history, expiry) are left out. */
+/** The realm's password policies as texts. History and expiry are left out; Keycloak does not pass regex or blacklist policies to the page. */
 function getPasswordPolicyHints(props: {
     passwordPolicies: Extract<KcContext, { pageId: "login-update-password.ftl" }>["passwordPolicies"];
     i18n: I18n;

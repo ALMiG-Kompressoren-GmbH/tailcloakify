@@ -46,7 +46,7 @@ export type KcContextExtensionPerPage = {
             }[]
         }
     };
-    // 👉 Keycloak passes the realm's password policies to every page
+    // 👉 Password policies of the realm, passed to every page by Keycloak 26+
     "login-update-password.ftl": {
         passwordPolicies?: import("keycloakify/login/KcContext").KcContext.Register["passwordPolicies"];
     };

@@ -20,7 +20,7 @@ export const Default: Story = {
  * WithPasswordPolicies:
  * - Purpose: Tests the list of password requirements under the new password field.
  * - Scenario: The realm has password policies, which Keycloak passes to the page.
- * - Key Aspect: Ensures the user sees every requirement before the first attempt.
+ * - Key Aspect: Ensures the user sees the requirements before the first attempt.
  */
 export const WithPasswordPolicies: Story = {
     render: () => (

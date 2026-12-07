@@ -26,7 +26,7 @@
     "subject": "Oferta poświadczenia weryfikowalnego",
     "body": "Administrator udostępnił poświadczenie {credentialName} dla Twojego konta {realmName}. Użyj poniższego linku, aby dodać je do swojego portfela cyfrowego.",
     "button": "Odbierz poświadczenie",
-    "expiry": "Link wygaśnie za {linkExpiration}.",
+    "expiry": "Ważność linku: {linkExpiration}.",
     "disclaimer": "Jeśli link wygasł, poświadczenie może być nadal dostępne w konsoli konta. W razie potrzeby skontaktuj się z administratorem."
   },
   "activationEmail": {
@@ -77,7 +77,7 @@
     "messageSubject": "Potwierdzenie zmiany adresu e-mail",
     "messagePreview": "Potwierdzenie zmiany adresu e-mail konta {realmName}",
     "messageBody": "Aby zmienić adres e-mail konta {realmName} na {newEmail}, kliknij poniższy link",
-    "linkExpiry": "Link wygaśnie za {linkExpiration}.",
+    "linkExpiry": "Ważność linku: {linkExpiration}.",
     "disclaimer": "Jeśli ta prośba nie pochodzi od Ciebie, nie potwierdzaj zmiany. Sprawdź swoje konto, logując się w zwykły sposób, i w razie potrzeby skontaktuj się z pomocą techniczną."
   },
   "email-verification": {
@@ -85,7 +85,7 @@
     "messagePreview": "Weryfikacja adresu e-mail w {realmName}",
     "messageBody": "Ktoś utworzył konto {realmName} z tym adresem e-mail. Jeśli to Ty, kliknij poniższy link, aby potwierdzić swój adres e-mail.",
     "messageLink": "Potwierdź adres e-mail",
-    "linkExpiry": "Link wygaśnie za {linkExpiration}.",
+    "linkExpiry": "Ważność linku: {linkExpiration}.",
     "disclaimer": "Jeśli nie rozpoznajesz tego konta ani tej prośby o weryfikację, nie potwierdzaj adresu e-mail i nikomu nie udostępniaj linku. W razie potrzeby skontaktuj się z pomocą techniczną."
   },
   "email-verification-with-code": {
@@ -124,7 +124,7 @@
     "messagePreview": "Administrator prosi o aktualizację Twojego konta {realmName} poprzez wykonanie następujących czynności",
     "messageBody": "Twoje konto {realmName} zostało utworzone. Ustaw hasło, klikając poniższy link.",
     "messageLink": "Ustaw hasło",
-    "linkExpiry": "Link wygaśnie za {linkExpiration}",
+    "linkExpiry": "Ważność linku: {linkExpiration}",
     "resetPassword": "Jeśli link już wygasł, skorzystaj z opcji resetowania hasła na stronie logowania.",
     "furtherActions": "Jeśli masz pytania lub uważasz, że ta wiadomość trafiła do Ciebie przez pomyłkę.",
     "welcome": "Witamy",
@@ -164,7 +164,7 @@
     "messagePreview": "Ktoś chce połączyć Twoje konto {realmName}",
     "messageBody": "Ktoś chce połączyć Twoje konto {realmName} z kontem {identityProviderDisplayName} użytkownika {username}. Jeśli to Ty, kliknij poniższy link, aby połączyć konta.",
     "messageLink": "Potwierdź połączenie kont",
-    "linkExpiry": "Link wygaśnie za {linkExpiration}.",
+    "linkExpiry": "Ważność linku: {linkExpiration}.",
     "disclaimer": "Połącz konta tylko wtedy, gdy proces został rozpoczęty przez Ciebie. W przeciwnym razie nie potwierdzaj połączenia i sprawdź swoje konto, logując się w zwykły sposób. W razie potrzeby skontaktuj się z pomocą techniczną. Po połączeniu kont będzie można logować się do {realmName} przez {identityProviderDisplayName}."
   },
   "magic-link-email": {
@@ -180,7 +180,7 @@
     "messageBodySalutation": "Cześć {firstName} {lastName},",
     "messageBody": "Otrzymujesz zaproszenie do organizacji {0}. Kliknij poniższy link, aby dołączyć.",
     "invitationLink": "Dołącz do organizacji",
-    "linkExpiration": "Link wygaśnie za {linkExpiration}",
+    "linkExpiration": "Ważność linku: {linkExpiration}",
     "disclaimer": "Jeśli nie chcesz dołączyć do organizacji {0}, możesz zignorować tę wiadomość."
   },
   "otpEmail": {
@@ -195,7 +195,7 @@
     "messagePreview": "Ktoś poprosił o zmianę danych logowania do Twojego konta {realmName}",
     "messageBody": "Ktoś poprosił o zmianę danych logowania do Twojego konta {realmName}. Jeśli to Ty, kliknij poniższy link, aby je zresetować.",
     "passwordResetLink": "Zresetuj hasło",
-    "linkExpiration": "Link wygaśnie za {linkExpiration}",
+    "linkExpiration": "Ważność linku: {linkExpiration}",
     "disclaimer": "Jeśli ta prośba o reset nie pochodzi od Ciebie, nie otwieraj linku ani nikomu go nie udostępniaj. Sama ta wiadomość nie zmienia Twojego hasła. Skontaktuj się z pomocą techniczną, jeśli takie prośby się powtarzają lub wyglądają podejrzanie."
   }
 }
