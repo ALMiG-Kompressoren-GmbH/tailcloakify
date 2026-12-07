@@ -58,6 +58,7 @@ const kcContextExtensionPerPage: KcContextExtensionPerPage = {
             orgs: [{ id: 'test', displayName: 'test' }]
         }
     },
+    "login-update-password.ftl": {},
     // 👉 Social providers on register page
     "register.ftl": {
         social: getKcContextMock_base({ pageId: "login.ftl" }).social
