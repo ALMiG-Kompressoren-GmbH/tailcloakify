@@ -81,7 +81,7 @@ export default defineConfig({
                     ),
                     themeNames: buildContext.themeNames,
                     keycloakifyBuildDirPath: buildContext.keycloakifyBuildDirPath,
-                    locales: ["en", "cs", "de", "es", "fr", "it", "ru"],
+                    locales: ["en", "cs", "de", "es", "fr", "it", "pl", "ru"],
                     cwd: __dirname,
                     environmentVariables: buildContext.environmentVariables,
                     esbuild: {},

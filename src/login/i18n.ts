@@ -107,7 +107,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Erasing all your data",
             loggingOutImmediately: "Logging you out immediately",
             "frontchannel-logout.title": "Logging out",
-            "frontchannel-logout.message": "You are logging out from following apps"
+            "frontchannel-logout.message": "You are logging out from following apps",
+            passwordPolicyHintTitle: "Password requirements:",
+            passwordPolicyHintLength: "Minimum length: {0}",
+            passwordPolicyHintMaxLength: "Maximum length: {0}",
+            passwordPolicyHintUpperCase: "Uppercase letters: at least {0}",
+            passwordPolicyHintLowerCase: "Lowercase letters: at least {0}",
+            passwordPolicyHintDigits: "Digits: at least {0}",
+            passwordPolicyHintSpecialChars: "Special characters: at least {0}",
+            passwordPolicyHintNotUsername: "Must not be the same as the username",
+            passwordPolicyHintNotEmail: "Must not be the same as the email address"
         },
         de: {
             footerImprintTitle: "Impressum",
@@ -206,7 +215,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Löschen aller Ihrer Daten",
             loggingOutImmediately: "Sofortige Abmeldung",
             "frontchannel-logout.title": "Abmelden",
-            "frontchannel-logout.message": "Sie melden sich von folgenden Anwendungen ab"
+            "frontchannel-logout.message": "Sie melden sich von folgenden Anwendungen ab",
+            passwordPolicyHintTitle: "Passwortanforderungen:",
+            passwordPolicyHintLength: "Mindestlänge: {0}",
+            passwordPolicyHintMaxLength: "Maximale Länge: {0}",
+            passwordPolicyHintUpperCase: "Großbuchstaben: mindestens {0}",
+            passwordPolicyHintLowerCase: "Kleinbuchstaben: mindestens {0}",
+            passwordPolicyHintDigits: "Ziffern: mindestens {0}",
+            passwordPolicyHintSpecialChars: "Sonderzeichen: mindestens {0}",
+            passwordPolicyHintNotUsername: "Darf nicht mit dem Benutzernamen übereinstimmen",
+            passwordPolicyHintNotEmail: "Darf nicht mit der E-Mail-Adresse übereinstimmen"
         },
         fr: {
             footerImprintTitle: "Mentions Légales",
@@ -305,7 +323,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Effacer toutes vos données",
             loggingOutImmediately: "Vous déconnecter immédiatement",
             "frontchannel-logout.title": "Déconnexion",
-            "frontchannel-logout.message": "Vous êtes déconnecté des applications suivantes"
+            "frontchannel-logout.message": "Vous êtes déconnecté des applications suivantes",
+            passwordPolicyHintTitle: "Exigences du mot de passe :",
+            passwordPolicyHintLength: "Longueur minimale : {0}",
+            passwordPolicyHintMaxLength: "Longueur maximale : {0}",
+            passwordPolicyHintUpperCase: "Lettres majuscules : au moins {0}",
+            passwordPolicyHintLowerCase: "Lettres minuscules : au moins {0}",
+            passwordPolicyHintDigits: "Chiffres : au moins {0}",
+            passwordPolicyHintSpecialChars: "Caractères spéciaux : au moins {0}",
+            passwordPolicyHintNotUsername: "Ne doit pas être identique au nom d'utilisateur",
+            passwordPolicyHintNotEmail: "Ne doit pas être identique à l'adresse e-mail"
         },
         it: {
             footerImprintTitle: "Impronta",
@@ -404,7 +431,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Rimozione di tutti i tuoi dati",
             loggingOutImmediately: "Disconnessione immediata",
             "frontchannel-logout.title": "Disconnessione",
-            "frontchannel-logout.message": "Ti stai disconnettendo dalle seguenti applicazioni"
+            "frontchannel-logout.message": "Ti stai disconnettendo dalle seguenti applicazioni",
+            passwordPolicyHintTitle: "Requisiti della password:",
+            passwordPolicyHintLength: "Lunghezza minima: {0}",
+            passwordPolicyHintMaxLength: "Lunghezza massima: {0}",
+            passwordPolicyHintUpperCase: "Lettere maiuscole: almeno {0}",
+            passwordPolicyHintLowerCase: "Lettere minuscole: almeno {0}",
+            passwordPolicyHintDigits: "Cifre: almeno {0}",
+            passwordPolicyHintSpecialChars: "Caratteri speciali: almeno {0}",
+            passwordPolicyHintNotUsername: "Non deve coincidere con il nome utente",
+            passwordPolicyHintNotEmail: "Non deve coincidere con l'indirizzo email"
         },
         es: {
             footerImprintTitle: "Aviso Legal",
@@ -503,7 +539,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Borrando todos sus datos",
             loggingOutImmediately: "Registrándole inmediatamente",
             "frontchannel-logout.title": "Saliendo de su cuenta",
-            "frontchannel-logout.message": "Está cerrando las siguientes aplicaciones"
+            "frontchannel-logout.message": "Está cerrando las siguientes aplicaciones",
+            passwordPolicyHintTitle: "Requisitos de la contraseña:",
+            passwordPolicyHintLength: "Longitud mínima: {0}",
+            passwordPolicyHintMaxLength: "Longitud máxima: {0}",
+            passwordPolicyHintUpperCase: "Letras mayúsculas: al menos {0}",
+            passwordPolicyHintLowerCase: "Letras minúsculas: al menos {0}",
+            passwordPolicyHintDigits: "Dígitos: al menos {0}",
+            passwordPolicyHintSpecialChars: "Caracteres especiales: al menos {0}",
+            passwordPolicyHintNotUsername: "No debe coincidir con el nombre de usuario",
+            passwordPolicyHintNotEmail: "No debe coincidir con la dirección de correo electrónico"
         },
         cs: {
             footerImprintTitle: "Tiráž",
@@ -602,7 +647,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Smazání všech vašich dat",
             loggingOutImmediately: "Okamžité odhlášení",
             "frontchannel-logout.title": "Odhlášení",
-            "frontchannel-logout.message": "Odhlašujete se z následujících aplikací"
+            "frontchannel-logout.message": "Odhlašujete se z následujících aplikací",
+            passwordPolicyHintTitle: "Požadavky na heslo:",
+            passwordPolicyHintLength: "Minimální délka: {0}",
+            passwordPolicyHintMaxLength: "Maximální délka: {0}",
+            passwordPolicyHintUpperCase: "Velká písmena: alespoň {0}",
+            passwordPolicyHintLowerCase: "Malá písmena: alespoň {0}",
+            passwordPolicyHintDigits: "Číslice: alespoň {0}",
+            passwordPolicyHintSpecialChars: "Speciální znaky: alespoň {0}",
+            passwordPolicyHintNotUsername: "Nesmí být stejné jako uživatelské jméno",
+            passwordPolicyHintNotEmail: "Nesmí být stejné jako e-mailová adresa"
         },
         nl: {
             footerImprintTitle: "Colofon",
@@ -701,7 +755,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Al uw gegevens worden gewist",
             loggingOutImmediately: "U wordt onmiddellijk afgemeld",
             "frontchannel-logout.title": "Uitloggen",
-            "frontchannel-logout.message": "U logt uit bij de volgende applicaties"
+            "frontchannel-logout.message": "U logt uit bij de volgende applicaties",
+            passwordPolicyHintTitle: "Wachtwoordvereisten:",
+            passwordPolicyHintLength: "Minimale lengte: {0}",
+            passwordPolicyHintMaxLength: "Maximale lengte: {0}",
+            passwordPolicyHintUpperCase: "Hoofdletters: minimaal {0}",
+            passwordPolicyHintLowerCase: "Kleine letters: minimaal {0}",
+            passwordPolicyHintDigits: "Cijfers: minimaal {0}",
+            passwordPolicyHintSpecialChars: "Speciale tekens: minimaal {0}",
+            passwordPolicyHintNotUsername: "Mag niet gelijk zijn aan de gebruikersnaam",
+            passwordPolicyHintNotEmail: "Mag niet gelijk zijn aan het e-mailadres"
         },
         pl: {
             footerImprintTitle: "Nota Prawna",
@@ -800,7 +863,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Usuwanie wszystkich danych",
             loggingOutImmediately: "Natychmiastowe wylogowywanie",
             "frontchannel-logout.title": "Wylogowywanie",
-            "frontchannel-logout.message": "Wylogowujesz się z następujących aplikacji"
+            "frontchannel-logout.message": "Wylogowujesz się z następujących aplikacji",
+            passwordPolicyHintTitle: "Wymagania dotyczące hasła:",
+            passwordPolicyHintLength: "Minimalna długość: {0}",
+            passwordPolicyHintMaxLength: "Maksymalna długość: {0}",
+            passwordPolicyHintUpperCase: "Wielkie litery: co najmniej {0}",
+            passwordPolicyHintLowerCase: "Małe litery: co najmniej {0}",
+            passwordPolicyHintDigits: "Cyfry: co najmniej {0}",
+            passwordPolicyHintSpecialChars: "Znaki specjalne: co najmniej {0}",
+            passwordPolicyHintNotUsername: "Nie może być takie samo jak nazwa użytkownika",
+            passwordPolicyHintNotEmail: "Nie może być takie samo jak adres e-mail"
         },
         ru: {
             footerImprintTitle: "Выходные Данные",
@@ -899,7 +971,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Удаление всех ваших данных",
             loggingOutImmediately: "Немедленный выход из системы",
             "frontchannel-logout.title": "Выход из системы",
-            "frontchannel-logout.message": "Вы выходите из следующих приложений"
+            "frontchannel-logout.message": "Вы выходите из следующих приложений",
+            passwordPolicyHintTitle: "Требования к паролю:",
+            passwordPolicyHintLength: "Минимальная длина: {0}",
+            passwordPolicyHintMaxLength: "Максимальная длина: {0}",
+            passwordPolicyHintUpperCase: "Заглавные буквы: не менее {0}",
+            passwordPolicyHintLowerCase: "Строчные буквы: не менее {0}",
+            passwordPolicyHintDigits: "Цифры: не менее {0}",
+            passwordPolicyHintSpecialChars: "Специальные символы: не менее {0}",
+            passwordPolicyHintNotUsername: "Не должен совпадать с именем пользователя",
+            passwordPolicyHintNotEmail: "Не должен совпадать с адресом электронной почты"
         },
         sv: {
             footerImprintTitle: "Impressum",
@@ -998,7 +1079,16 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             errasingData: "Din information försvinner",
             loggingOutImmediately: "Du loggas omedelbart ut",
             "frontchannel-logout.title": "Logga ut",
-            "frontchannel-logout.message": "Du loggas ut från följande appar"
+            "frontchannel-logout.message": "Du loggas ut från följande appar",
+            passwordPolicyHintTitle: "Lösenordskrav:",
+            passwordPolicyHintLength: "Minsta längd: {0}",
+            passwordPolicyHintMaxLength: "Maximal längd: {0}",
+            passwordPolicyHintUpperCase: "Versaler: minst {0}",
+            passwordPolicyHintLowerCase: "Gemener: minst {0}",
+            passwordPolicyHintDigits: "Siffror: minst {0}",
+            passwordPolicyHintSpecialChars: "Specialtecken: minst {0}",
+            passwordPolicyHintNotUsername: "Får inte vara samma som användarnamnet",
+            passwordPolicyHintNotEmail: "Får inte vara samma som e-postadressen"
         }
     })
     .build();

@@ -25,6 +25,25 @@ export const Default: Story = {
     )
 };
 
+/** Keycloak sends the header as a message key, e.g. after a required action is completed. */
+export const WithMessageHeaderKey: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                messageHeader: "accountUpdatedTitle",
+                message: {
+                    summary: "Your account has been updated."
+                },
+                "x-keycloakify": {
+                    messages: {
+                        accountUpdatedTitle: "Account updated"
+                    }
+                }
+            }}
+        />
+    )
+};
+
 export const WithLinkBack: Story = {
     render: () => (
         <KcPageStory

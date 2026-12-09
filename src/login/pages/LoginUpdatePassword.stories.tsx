@@ -17,6 +17,30 @@ export const Default: Story = {
 };
 
 /**
+ * WithPasswordPolicies:
+ * - Purpose: Tests the list of password requirements under the new password field.
+ * - Scenario: The realm has password policies, which Keycloak passes to the page.
+ * - Key Aspect: Ensures the user sees the requirements before the first attempt.
+ */
+export const WithPasswordPolicies: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                passwordPolicies: {
+                    length: 10,
+                    upperCase: 2,
+                    lowerCase: 2,
+                    digits: 2,
+                    specialChars: 1,
+                    notUsername: true,
+                    notEmail: true
+                }
+            }}
+        />
+    )
+};
+
+/**
  * WithPasswordError:
  * - Purpose: Tests when there is an error in the password input (e.g., invalid password).
  * - Scenario: Simulates the case where the user enters an invalid password, and an error message is displayed.

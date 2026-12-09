@@ -5,7 +5,7 @@ import {
     unwrapEmailPlainText
 } from "../src/email/util/plainText.mjs";
 
-export const locales = ["en", "cs", "de", "es", "fr", "it", "ru"];
+export const locales = ["en", "cs", "de", "es", "fr", "it", "pl", "ru"];
 
 export function createEmailPreview(source, options) {
     const preview = {
