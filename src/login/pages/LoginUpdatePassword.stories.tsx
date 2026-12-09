@@ -64,6 +64,37 @@ export const WithPasswordError: Story = {
 };
 
 /**
+ * WithPasswordPoliciesAndPasswordError:
+ * - Purpose: Shows password policy hints alongside a password validation error.
+ * - Scenario: The submitted password does not satisfy the realm's policies.
+ */
+export const WithPasswordPoliciesAndPasswordError: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                passwordPolicies: {
+                    length: 10,
+                    upperCase: 2,
+                    lowerCase: 2,
+                    digits: 2,
+                    specialChars: 1,
+                    notUsername: true,
+                    notEmail: true
+                },
+                url: {
+                    loginAction: "/mock-login-action"
+                },
+                messagesPerField: {
+                    existsError: (field: string) => field === "password",
+                    get: () => "Password does not satisfy the password policies."
+                },
+                isAppInitiatedAction: false
+            }}
+        />
+    )
+};
+
+/**
  * WithPasswordConfirmError:
  * - Purpose: Tests when there is an error in the password confirmation input (e.g., passwords do not match).
  * - Scenario: Simulates the case where the user enters mismatching passwords, and an error message is displayed in the confirmation field.

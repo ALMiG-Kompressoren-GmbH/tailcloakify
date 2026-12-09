@@ -9,6 +9,7 @@ import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import useProviderLogos from "../useProviderLogos";
+import PasswordPolicyHints, { getPasswordPolicyHints } from "../PasswordPolicyHints";
 
 type RegisterProps = PageProps<Extract<KcContext, { pageId: "register.ftl" }>, I18n> & {
     UserProfileFormFields: LazyOrNot<(props: UserProfileFormFieldsProps) => JSX.Element>;
@@ -36,6 +37,7 @@ export default function Register(props: RegisterProps) {
     } = kcContext;
 
     const { msg, msgStr, advancedMsg, advancedMsgStr } = i18n;
+    const passwordPolicyHints = getPasswordPolicyHints({ passwordPolicies: kcContext.passwordPolicies, i18n });
 
     const [isFormSubmittable, setIsFormSubmittable] = useState(false);
     const [areTermsAccepted, setAreTermsAccepted] = useState(false);
@@ -81,10 +83,10 @@ export default function Register(props: RegisterProps) {
                                     social.providers.length === 1
                                         ? "grid-cols-1"
                                         : social.providers.length % 3 === 0 && social.providers.length <= 6
-                                          ? "grid-cols-3"
-                                          : social.providers.length % 2 === 0 && social.providers.length <= 6
-                                            ? "grid-cols-2"
-                                            : "grid-cols-4"
+                                            ? "grid-cols-3"
+                                            : social.providers.length % 2 === 0 && social.providers.length <= 6
+                                                ? "grid-cols-2"
+                                                : "grid-cols-4"
                                 )}
                             >
                                 {social.providers.map((...[p, , providers]) => (
@@ -104,16 +106,16 @@ export default function Register(props: RegisterProps) {
                                                     <img src={providerLogos[p.alias]} alt={`${p.displayName} logo`} className={"h-full w-auto"} />
                                                 </div>
                                             ) : // Fallback to the original iconClasses if the logo is not defined
-                                            p.iconClasses ? (
-                                                <div className={"h-6 w-6"}>
-                                                    <i
-                                                        className={clsx(kcClsx("kcCommonLogoIdP"), p.iconClasses, `text-provider-${p.alias}`)}
-                                                        aria-hidden="true"
-                                                    ></i>
-                                                </div>
-                                            ) : (
-                                                <div className="h-6 mx-1 pt-1 font-bold">{p.displayName || p.alias}</div>
-                                            )}
+                                                p.iconClasses ? (
+                                                    <div className={"h-6 w-6"}>
+                                                        <i
+                                                            className={clsx(kcClsx("kcCommonLogoIdP"), p.iconClasses, `text-provider-${p.alias}`)}
+                                                            aria-hidden="true"
+                                                        ></i>
+                                                    </div>
+                                                ) : (
+                                                    <div className="h-6 mx-1 pt-1 font-bold">{p.displayName || p.alias}</div>
+                                                )}
                                         </a>
                                     </li>
                                 ))}
@@ -130,6 +132,9 @@ export default function Register(props: RegisterProps) {
                     kcClsx={kcClsx}
                     onIsFormSubmittableValueChange={setIsFormSubmittable}
                     doMakeUserConfirmPassword={doMakeUserConfirmPassword}
+                    AfterField={({ attribute }) =>
+                        attribute.name === "password" ? <PasswordPolicyHints hints={passwordPolicyHints} i18n={i18n} /> : null
+                    }
                 />
                 {termsAcceptanceRequired && (
                     <TermsAcceptance

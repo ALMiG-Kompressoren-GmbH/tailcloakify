@@ -7,6 +7,7 @@ import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { clsx } from "keycloakify/tools/clsx";
+import PasswordPolicyHints, { getPasswordPolicyHints } from "../PasswordPolicyHints";
 
 export default function LoginUpdatePassword(
     props: PageProps<
@@ -84,16 +85,7 @@ export default function LoginUpdatePassword(
                             />
                         )}
 
-                        {passwordPolicyHints.length !== 0 && (
-                            <div id="password-policy-hints" className="mt-2 text-xs text-secondary-600">
-                                <span>{msg("passwordPolicyHintTitle")}</span>
-                                <ul className="list-disc pl-5">
-                                    {passwordPolicyHints.map(hint => (
-                                        <li key={hint}>{hint}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
+                        <PasswordPolicyHints hints={passwordPolicyHints} i18n={i18n} />
                     </div>
                 </div>
 
@@ -158,33 +150,6 @@ export default function LoginUpdatePassword(
             </form>
         </Template>
     );
-}
-
-/** The realm's password policies as texts. History and expiry are left out; Keycloak does not pass regex or blacklist policies to the page. */
-function getPasswordPolicyHints(props: {
-    passwordPolicies: Extract<KcContext, { pageId: "login-update-password.ftl" }>["passwordPolicies"];
-    i18n: I18n;
-}): string[] {
-    const { passwordPolicies, i18n } = props;
-
-    const { msgStr } = i18n;
-
-    if (passwordPolicies === undefined) {
-        return [];
-    }
-
-    const { length, maxLength, upperCase, lowerCase, digits, specialChars, notUsername, notEmail } = passwordPolicies;
-
-    return [
-        length ? msgStr("passwordPolicyHintLength", `${length}`) : undefined,
-        maxLength ? msgStr("passwordPolicyHintMaxLength", `${maxLength}`) : undefined,
-        upperCase ? msgStr("passwordPolicyHintUpperCase", `${upperCase}`) : undefined,
-        lowerCase ? msgStr("passwordPolicyHintLowerCase", `${lowerCase}`) : undefined,
-        digits ? msgStr("passwordPolicyHintDigits", `${digits}`) : undefined,
-        specialChars ? msgStr("passwordPolicyHintSpecialChars", `${specialChars}`) : undefined,
-        notUsername ? msgStr("passwordPolicyHintNotUsername") : undefined,
-        notEmail ? msgStr("passwordPolicyHintNotEmail") : undefined
-    ].filter(hint => hint !== undefined);
 }
 
 function LogoutOtherSessions(props: { kcClsx: KcClsx; i18n: I18n }) {
