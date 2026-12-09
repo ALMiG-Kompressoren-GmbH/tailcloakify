@@ -2,7 +2,7 @@
 FROM quay.io/keycloak/keycloak:26.8.2 as builder
 
 # Install custom theme
-ADD --chown=keycloak:keycloak https://github.com/ALMiG-Kompressoren-GmbH/tailcloakify/releases/download/v1.3.0/keycloak-theme-for-kc-all-other-versions.jar /opt/keycloak/providers/tailcloakify-theme.jar
+ADD --chown=keycloak:keycloak https://github.com/ALMiG-Kompressoren-GmbH/tailcloakify/releases/download/v1.3.1/keycloak-theme-for-kc-all-other-versions.jar /opt/keycloak/providers/tailcloakify-theme.jar
 
 FROM quay.io/keycloak/keycloak:26.8.2
 
