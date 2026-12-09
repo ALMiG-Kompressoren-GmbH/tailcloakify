@@ -1,5 +1,4 @@
-import type { JSX } from "keycloakify/tools/JSX";
-import { Fragment, useEffect, useMemo, useReducer } from "react";
+import { Fragment, useEffect, useMemo } from "react";
 import { assert } from "keycloakify/tools/assert";
 import type { KcClsx } from "keycloakify/login/lib/kcClsx";
 import {
@@ -13,6 +12,7 @@ import type { Attribute } from "keycloakify/login/KcContext";
 import type { KcContext } from "./KcContext";
 import type { I18n } from "./i18n";
 import { clsx } from "keycloakify/tools/clsx";
+import PasswordWrapper from "./PasswordWrapper";
 
 export default function UserProfileFormFields(props: UserProfileFormFieldsProps<KcContext, I18n>) {
     const { kcContext, i18n, kcClsx, onIsFormSubmittableValueChange, doMakeUserConfirmPassword, BeforeField, AfterField } = props;
@@ -349,7 +349,7 @@ function InputFieldByType(props: InputFieldByTypeProps) {
             if (attribute.name === "password" || attribute.name === "password-confirm") {
                 return (
                     <PasswordWrapper kcClsx={props.kcClsx} i18n={props.i18n} passwordInputId={attribute.name}>
-                        {inputNode}
+                        {passwordInputType => <InputTag {...props} fieldIndex={undefined} passwordInputType={passwordInputType} />}
                     </PasswordWrapper>
                 );
             }
@@ -359,39 +359,8 @@ function InputFieldByType(props: InputFieldByTypeProps) {
     }
 }
 
-function PasswordWrapper(props: { kcClsx: KcClsx; i18n: I18n; passwordInputId: string; children: JSX.Element }) {
-    const { kcClsx, i18n, passwordInputId, children } = props;
-
-    const { msgStr } = i18n;
-
-    const [isPasswordRevealed, toggleIsPasswordRevealed] = useReducer((isPasswordRevealed: boolean) => !isPasswordRevealed, false);
-
-    useEffect(() => {
-        const passwordInputElement = document.getElementById(passwordInputId);
-
-        assert(passwordInputElement instanceof HTMLInputElement);
-
-        passwordInputElement.type = isPasswordRevealed ? "text" : "password";
-    }, [isPasswordRevealed]);
-
-    return (
-        <div className={kcClsx("kcInputGroup")}>
-            {children}
-            <button
-                type="button"
-                className={"absolute text-secondary-400 right-3 top-1 text-xl"}
-                aria-label={msgStr(isPasswordRevealed ? "hidePassword" : "showPassword")}
-                aria-controls={passwordInputId}
-                onClick={toggleIsPasswordRevealed}
-            >
-                <i className={kcClsx(isPasswordRevealed ? "kcFormPasswordVisibilityIconHide" : "kcFormPasswordVisibilityIconShow")} aria-hidden />
-            </button>
-        </div>
-    );
-}
-
-function InputTag(props: InputFieldByTypeProps & { fieldIndex: number | undefined }) {
-    const { attribute, fieldIndex, kcClsx, dispatchFormAction, valueOrValues, i18n, displayableErrors } = props;
+function InputTag(props: InputFieldByTypeProps & { fieldIndex: number | undefined; passwordInputType?: "password" | "text" }) {
+    const { attribute, fieldIndex, kcClsx, dispatchFormAction, valueOrValues, i18n, displayableErrors, passwordInputType } = props;
 
     const { advancedMsgStr } = i18n;
 
@@ -400,7 +369,7 @@ function InputTag(props: InputFieldByTypeProps & { fieldIndex: number | undefine
     return (
         <>
             <input
-                type={(() => {
+                type={passwordInputType ?? (() => {
                     const { inputType } = attribute.annotations;
 
                     if (inputType?.startsWith("html5-")) {

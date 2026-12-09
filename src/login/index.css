@@ -28,6 +28,55 @@ html {
     border-color: #e5e7eb;
 }
 
+.kcLoginClass input[type="password"]::-ms-reveal {
+    display: none;
+}
+
+.kcLoginClass .password-input-group input {
+    padding-inline-end: 2.75rem !important;
+}
+
+.kcLoginClass .password-input-group input[aria-invalid="true"] {
+    padding-inline-end: 4.5rem !important;
+    background-position: right 2.75rem center !important;
+}
+
+.kcLoginClass .password-toggle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.kcLoginClass .password-input-group > button {
+    transition: none !important;
+}
+
+.kcLoginClass .password-toggle-icon-revealed {
+    animation: password-toggle-revealed 140ms ease-out;
+}
+
+.kcLoginClass .password-toggle-icon-hidden {
+    animation: password-toggle-hidden 140ms ease-out;
+}
+
+@keyframes password-toggle-revealed {
+    from { transform: rotate(-12deg) scale(0.8); }
+    to { transform: rotate(0) scale(1); }
+}
+
+@keyframes password-toggle-hidden {
+    from { transform: rotate(12deg) scale(0.8); }
+    to { transform: rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kcLoginClass .password-toggle-icon-revealed,
+    .kcLoginClass .password-toggle-icon-hidden {
+        animation: none;
+    }
+}
+
 .kcLoginClass input[type="checkbox"] {
     @apply appearance-none border border-secondary-500 bg-white text-primary-600;
     box-sizing: border-box;

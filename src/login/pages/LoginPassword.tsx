@@ -1,13 +1,12 @@
-import type { JSX } from "keycloakify/tools/JSX";
-import { useEffect, useReducer, useState } from "react";
+import { useState } from "react";
 import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import { clsx } from "keycloakify/tools/clsx";
-import { assert } from "keycloakify/tools/assert";
-import { getKcClsx, type KcClsx } from "keycloakify/login/lib/kcClsx";
+import { getKcClsx } from "keycloakify/login/lib/kcClsx";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { useScript } from "keycloakify/login/pages/LoginPassword.useScript";
+import PasswordWrapper from "../PasswordWrapper";
 
 export default function LoginPassword(props: PageProps<Extract<KcContext, { pageId: "login-password.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -54,20 +53,22 @@ export default function LoginPassword(props: PageProps<Extract<KcContext, { page
                             </label>
 
                             <PasswordWrapper kcClsx={kcClsx} i18n={i18n} passwordInputId="password">
-                                <input
-                                    placeholder={msgStr("password")}
-                                    tabIndex={2}
-                                    id="password"
-                                    className={clsx(
-                                        kcClsx("kcInputClass"),
-                                        "block focus:outline-none border-secondary-200 mt-1 rounded-md w-full focus:border-primary-300 focus:ring focus:ring-primary-200 focus:ring-opacity-50 sm:text-sm"
-                                    )}
-                                    name="password"
-                                    type="password"
-                                    autoFocus
-                                    autoComplete="on"
-                                    aria-invalid={messagesPerField.existsError("username", "password")}
-                                />
+                                {passwordInputType => (
+                                    <input
+                                        placeholder={msgStr("password")}
+                                        tabIndex={2}
+                                        id="password"
+                                        className={clsx(
+                                            kcClsx("kcInputClass"),
+                                            "block focus:outline-none border-secondary-200 mt-1 rounded-md w-full focus:border-primary-300 focus:ring focus:ring-primary-200 focus:ring-opacity-50 sm:text-sm"
+                                        )}
+                                        name="password"
+                                        type={passwordInputType}
+                                        autoFocus
+                                        autoComplete="on"
+                                        aria-invalid={messagesPerField.existsError("username", "password")}
+                                    />
+                                )}
                             </PasswordWrapper>
 
                             {messagesPerField.existsError("password") && (
@@ -148,36 +149,3 @@ export default function LoginPassword(props: PageProps<Extract<KcContext, { page
     );
 }
 
-function PasswordWrapper(props: { kcClsx: KcClsx; i18n: I18n; passwordInputId: string; children: JSX.Element }) {
-    const { kcClsx, i18n, passwordInputId, children } = props;
-
-    const { msgStr } = i18n;
-
-    const [isPasswordRevealed, toggleIsPasswordRevealed] = useReducer((isPasswordRevealed: boolean) => !isPasswordRevealed, false);
-
-    useEffect(() => {
-        const passwordInputElement = document.getElementById(passwordInputId);
-
-        assert(passwordInputElement instanceof HTMLInputElement);
-
-        passwordInputElement.type = isPasswordRevealed ? "text" : "password";
-    }, [isPasswordRevealed]);
-
-    return (
-        <div className={kcClsx("kcInputGroup")}>
-            {children}
-            <button
-                type="button"
-                className={"absolute text-secondary-400 right-3 top-1 text-xl"}
-                aria-label={msgStr(isPasswordRevealed ? "hidePassword" : "showPassword")}
-                aria-controls={passwordInputId}
-                onClick={toggleIsPasswordRevealed}
-            >
-                <i
-                    className={clsx(kcClsx(isPasswordRevealed ? "kcFormPasswordVisibilityIconHide" : "kcFormPasswordVisibilityIconShow"), "h-5 w-5")}
-                    aria-hidden
-                />
-            </button>
-        </div>
-    );
-}
