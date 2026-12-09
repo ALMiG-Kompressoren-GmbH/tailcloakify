@@ -222,6 +222,64 @@ export const WithPasswordMinLength8: Story = {
     )
 };
 
+export const WithPasswordPolicies: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                passwordPolicies: {
+                    length: 10,
+                    maxLength: 64,
+                    upperCase: 2,
+                    lowerCase: 2,
+                    digits: 2,
+                    specialChars: 1,
+                    notUsername: true,
+                    notEmail: true
+                }
+            }}
+        />
+    )
+};
+
+export const WithPasswordPoliciesAndPasswordError: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                passwordPolicies: {
+                    length: 10,
+                    maxLength: 64,
+                    upperCase: 2,
+                    lowerCase: 2,
+                    digits: 2,
+                    specialChars: 1,
+                    notUsername: true,
+                    notEmail: true
+                },
+                messagesPerField: {
+                    existsError: (fieldName: string, ...otherFieldNames: string[]) =>
+                        [fieldName, ...otherFieldNames].includes("password"),
+                    get: (fieldName: string) =>
+                        fieldName === "password" ? "Password does not satisfy the password policies." : ""
+                }
+            }}
+        />
+    )
+};
+
+export const WithPasswordError: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                messagesPerField: {
+                    existsError: (fieldName: string, ...otherFieldNames: string[]) =>
+                        [fieldName, ...otherFieldNames].includes("password"),
+                    get: (fieldName: string) => (fieldName === "password" ? "Password does not meet the requirements." : "")
+                }
+            }}
+        />
+    )
+};
+
 export const WithTermsAcceptance: Story = {
     render: () => (
         <KcPageStory
